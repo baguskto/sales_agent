@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sales B2B Agent – Pitch Deck untuk Irlando</title>
+<style>
+  :root{
+    --bg:#0a0d14;
+    --bg-2:#0f1320;
+    --ink:#e6edf6;
+    --muted:#9aa6b8;
+    --line:rgba(255,255,255,.08);
+    --cyan:#22d3ee;
+    --violet:#a78bfa;
+    --pink:#f472b6;
+    --green:#34d399;
+    --amber:#fbbf24;
+    --red:#f87171;
+    --grad:linear-gradient(135deg,#22d3ee 0%,#a78bfa 50%,#f472b6 100%);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{overflow:hidden}
+
+  /* Stage */
+  .stage{position:relative;height:100vh;width:100vw;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column;animation:fade .35s ease both}
+  .slide.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Background ambient */
+  .ambient{position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(60% 50% at 12% 18%, rgba(34,211,238,.18), transparent 60%),
+    radial-gradient(50% 50% at 88% 22%, rgba(167,139,250,.18), transparent 60%),
+    radial-gradient(60% 60% at 50% 110%, rgba(244,114,182,.12), transparent 60%),
+    var(--bg)}
+  .grid-bg{position:fixed;inset:0;z-index:-1;background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:radial-gradient(ellipse at center, black 50%, transparent 80%)}
+
+  /* Header / Footer chrome */
+  .top{position:fixed;top:18px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);z-index:10;letter-spacing:.04em;text-transform:uppercase}
+  .top .logo{display:flex;gap:8px;align-items:center;font-weight:600;color:#fff}
+  .top .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--grad)}
+  .bottom{position:fixed;bottom:18px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;z-index:10}
+  .nav{display:flex;gap:8px;align-items:center}
+  .nav button{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;display:grid;place-items:center;transition:.15s}
+  .nav button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+  .pageno{font-variant-numeric:tabular-nums;color:#fff}
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--grad);z-index:11;transition:width .3s}
+
+  /* Typography */
+  h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
+  h1{font-size:64px;line-height:1.05}
+  h2{font-size:44px;line-height:1.1}
+  h3{font-size:24px;line-height:1.2}
+  h4{font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+  p{color:var(--ink);line-height:1.55;margin:0}
+  .muted{color:var(--muted)}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);padding:6px 10px;border-radius:999px;font-weight:600}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet);font-weight:600}
+
+  /* Layout helpers */
+  .row{display:flex;gap:24px}
+  .col{display:flex;flex-direction:column;gap:24px}
+  .grow{flex:1}
+  .stack-12{display:flex;flex-direction:column;gap:12px}
+  .stack-20{display:flex;flex-direction:column;gap:20px}
+  .stack-32{display:flex;flex-direction:column;gap:32px}
+
+  /* Card */
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:24px;backdrop-filter:blur(8px)}
+  .card.hi{border-color:rgba(167,139,250,.35);box-shadow:0 0 0 1px rgba(167,139,250,.08), 0 30px 80px -30px rgba(167,139,250,.4)}
+  .card .num{font-size:34px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-weight:500}
+  .pill .d{width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+  .pill.violet .d{background:var(--violet)}
+  .pill.pink .d{background:var(--pink)}
+  .pill.green .d{background:var(--green)}
+  .pill.amber .d{background:var(--amber)}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  tr:hover td{background:rgba(255,255,255,.02)}
+
+  /* Code */
+  code, pre{font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace}
+  pre{background:#06080d;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;font-size:13px;line-height:1.6}
+  .tok-kw{color:#c084fc}
+  .tok-str{color:#7dd3fc}
+  .tok-fn{color:#fbbf24}
+  .tok-com{color:#64748b;font-style:italic}
+
+  /* Step */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .step{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(255,255,255,.02)}
+  .step .n{position:absolute;top:-12px;left:14px;width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#0a0d14;font-weight:800;font-size:13px}
+
+  /* Diagram */
+  .arch{display:grid;gap:14px}
+  .arch .layer{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .node{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:14px;min-height:78px;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
+  .node .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .node .name{font-weight:700;font-size:14px}
+  .node.discover{border-color:rgba(34,211,238,.35);box-shadow:inset 0 0 0 1px rgba(34,211,238,.08)}
+  .node.validate{border-color:rgba(167,139,250,.35)}
+  .node.enrich{border-color:rgba(244,114,182,.35)}
+  .node.outreach{border-color:rgba(52,211,153,.35)}
+  .node.brain{border-color:rgba(251,191,36,.35);background:linear-gradient(180deg,rgba(251,191,36,.07),transparent)}
+  .arrow{height:18px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:monospace;letter-spacing:6px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .stat .v{font-size:38px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+  .stat .s{font-size:13px;color:var(--muted)}
+
+  /* Cover */
+  .cover{justify-content:center}
+  .cover .eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);margin-bottom:24px}
+  .cover h1{font-size:96px;line-height:.98}
+  .cover .signers{display:flex;gap:18px;align-items:center;margin-top:48px;flex-wrap:wrap}
+  .signer{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#0a0d14;font-weight:800;font-size:13px}
+
+  /* Compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .compare .panel{padding:24px;border-radius:16px;border:1px solid var(--line)}
+  .compare .panel.before{background:linear-gradient(180deg,rgba(248,113,113,.05),transparent)}
+  .compare .panel.after{background:linear-gradient(180deg,rgba(52,211,153,.06),transparent);border-color:rgba(52,211,153,.3)}
+  .check{color:var(--green)}
+  .x{color:var(--red)}
+
+  /* Chips for stack */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--ink)}
+
+  /* helpers */
+  .hr{height:1px;background:var(--line);margin:18px 0}
+  .icon{width:18px;height:18px;flex:none}
+  ul.bullets{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  ul.bullets li{position:relative;padding-left:18px;color:var(--ink);line-height:1.5}
+  ul.bullets li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--grad)}
+
+  .slide.center{align-items:center;justify-content:center;text-align:center;gap:18px}
+</style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="grid-bg"></div>
+  <div class="progress" id="progress"></div>
+  <div class="top">
+    <div class="logo"><span class="dot"></span> SALES B2B AGENT &nbsp;·&nbsp; PITCH DECK</div>
+    <div>Irlando × Bagus &nbsp;·&nbsp; v1.0</div>
+  </div>
+  <div class="bottom">
+    <div>← / →  navigasi · Tekan F untuk fullscreen</div>
+    <div class="nav">
+      <button onclick="prev()" aria-label="prev">‹</button>
+      <span class="pageno"><span id="cur">1</span> / <span id="total">1</span></span>
+      <button onclick="next()" aria-label="next">›</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <!-- 1 COVER -->
+    <section class="slide active cover">
+      <div class="eyebrow">Sales B2B Automation · 2026</div>
+      <h1>Dari <span class="grad-text">300 leads manual</span> jadi<br/>autopilot 24/7.</h1>
+      <p class="muted" style="font-size:20px;max-width:760px;margin-top:20px">Sebuah AI Agent stack untuk Irlando — yang ngambil alih semua kerjaan repetitif: cari leads di Google Maps, validasi website, ambil nama purchasing dari LinkedIn, score, lalu hubungi via WhatsApp. Semua otomatis.</p>
+      <div class="signers">
+        <div class="signer"><div class="avatar">I</div> Irlando — Sales B2B (Domain expert)</div>
+        <div class="signer"><div class="avatar">B</div> Bagus — Product Engineer (Build)</div>
+        <div class="signer"><span class="tag">3 Mei 2026</span></div>
+      </div>
+    </section>
+
+    <!-- 2 KONTEKS -->
+    <section class="slide">
+      <div class="kicker">01 · Konteks</div>
+      <h2 style="margin-top:8px">Workflow Irlando hari ini, dilihat per langkah.</h2>
+      <p class="muted" style="margin-top:8px;max-width:780px">Ini real workflow dari narasi yang lo kasih. Setiap langkah masih manual — dan ini bottleneck terbesar buat scale.</p>
+      <div class="steps" style="margin-top:48px">
+        <div class="step"><div class="n">1</div><h3>Discover</h3><p class="muted" style="font-size:14px;margin-top:8px">Buka Google Maps, search "PVC Inflatable Manufacture Jawa Barat". Buka satu per satu.</p></div>
+        <div class="step"><div class="n">2</div><h3>Validate</h3><p class="muted" style="font-size:14px;margin-top:8px">Cek foto, klik website mereka, baca apakah benar manufacturer.</p></div>
+        <div class="step"><div class="n">3</div><h3>Find Key Person</h3><p class="muted" style="font-size:14px;margin-top:8px">Pindah ke LinkedIn, scroll cari purchasing manager perusahaan tsb.</p></div>
+        <div class="step"><div class="n">4</div><h3>Log + Outreach</h3><p class="muted" style="font-size:14px;margin-top:8px">Catat di Google Sheet → telpon resepsionis → minta sambungkan ke purchasing.</p></div>
+      </div>
+      <div class="row" style="margin-top:48px">
+        <div class="card grow">
+          <h4>Yang sudah jalan baik</h4>
+          <ul class="bullets" style="margin-top:14px">
+            <li>Punya playbook yang jelas — discover → validate → key person → call</li>
+            <li>Punya intuisi pasar (PVC inflatable, rainwear, manufaktur regional)</li>
+            <li>Disiplin nyimpen lead di Google Sheet</li>
+          </ul>
+        </div>
+        <div class="card grow">
+          <h4>Yang bikin pelan</h4>
+          <ul class="bullets" style="margin-top:14px">
+            <li>1 lead bisa makan 8–15 menit (Maps + web + LinkedIn + entry)</li>
+            <li>Susah prioritasin ratusan lead — siapa yang harus dikontak hari ini?</li>
+            <li>Tidak ada follow-up otomatis — banyak lead "menguap"</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 PAIN -->
+    <section class="slide">
+      <div class="kicker">02 · Yang akan kita selesaikan</div>
+      <h2 style="margin-top:8px">4 pain point inti — semua bisa di-otomasi tahun 2026.</h2>
+      <div class="row" style="margin-top:48px;gap:18px">
+        <div class="card grow">
+          <span class="pill"><span class="d"></span> Volume</span>
+          <h3 style="margin-top:14px">Discovery manual</h3>
+          <p class="muted" style="margin-top:8px;font-size:14px">Search Google Maps satu kategori = puluhan listing. Buka satu-satu = berjam-jam.</p>
+        </div>
+        <div class="card grow">
+          <span class="pill violet"><span class="d"></span> Quality</span>
+          <h3 style="margin-top:14px">Validasi & enrichment</h3>
+          <p class="muted" style="margin-top:8px;font-size:14px">Harus baca website + LinkedIn + cross-check apakah real manufacturer atau cuma reseller.</p>
+        </div>
+        <div class="card grow">
+          <span class="pill pink"><span class="d"></span> Focus</span>
+          <h3 style="margin-top:14px">Prioritisasi</h3>
+          <p class="muted" style="margin-top:8px;font-size:14px">Dengan ratusan lead, siapa yang paling potensial hari ini? Saat ini cuma feel.</p>
+        </div>
+        <div class="card grow">
+          <span class="pill green"><span class="d"></span> Cadence</span>
+          <h3 style="margin-top:14px">Follow-up</h3>
+          <p class="muted" style="margin-top:8px;font-size:14px">Tidak ada reminder otomatis, ga ada multi-touch sequence (call → WA → email).</p>
+        </div>
+      </div>
+      <div class="card hi" style="margin-top:32px">
+        <h4 style="color:#fff">Hipotesis</h4>
+        <p style="margin-top:8px;font-size:18px">Kalau 4 pain ini di-otomasi pakai stack agent terbaru (Scrapling + Hermes + DeepSeek + Evolution API + n8n) — Irlando bisa <span class="grad-text" style="font-weight:700">10× lebih banyak qualified conversation</span> per minggu, dengan <span class="grad-text" style="font-weight:700">cost &lt; Rp 1.5jt/bulan</span>.</p>
+      </div>
+    </section>
+
+    <!-- 4 VISION -->
+    <section class="slide">
+      <div class="kicker">03 · Vision</div>
+      <h2 style="margin-top:8px">"Sales Copilot" yang ngerti<br/>siapa harus ditelpon hari ini.</h2>
+      <p class="muted" style="font-size:18px;margin-top:16px;max-width:780px">Setiap pagi jam 8, Irlando dapet WhatsApp dari Agent: <em>"Hari ini ada 12 lead panas. Top 3: PT Yolita Jaya — Fitriah Piat (purchasing) — udah pernah view profile lo kemarin. Gue draft message-nya?"</em></p>
+      <div class="stats" style="margin-top:56px">
+        <div class="stat"><div class="k">Lead diproses /hari</div><div class="v">50–200</div><div class="s">vs ~10 manual</div></div>
+        <div class="stat"><div class="k">Waktu /lead</div><div class="v">~30 dtk</div><div class="s">vs 8–15 menit</div></div>
+        <div class="stat"><div class="k">Cost /1k lead</div><div class="v">~$3</div><div class="s">DeepSeek + proxy</div></div>
+        <div class="stat"><div class="k">Recovery rate</div><div class="v">∞</div><div class="s">Follow-up otomatis</div></div>
+      </div>
+      <div class="hr"></div>
+      <p class="muted">Yang Irlando tetap pegang penuh: <strong style="color:#fff">strategy, conversation, closing</strong>. Yang agent ambil alih: <strong style="color:#fff">data wrangling & timing</strong>.</p>
+    </section>
+
+    <!-- 5 ARCHITECTURE -->
+    <section class="slide">
+      <div class="kicker">04 · Arsitektur</div>
+      <h2 style="margin-top:8px">5 sub-agent + 1 orchestrator brain.</h2>
+      <p class="muted" style="margin-top:8px">Orchestrator (Hermes Agent) yang ngatur kapan tiap sub-agent dipanggil. Setiap sub-agent fokus 1 job — bisa diganti / di-upgrade tanpa rombak yang lain.</p>
+      <div class="arch" style="margin-top:32px">
+        <div class="node brain" style="text-align:center">
+          <div class="lbl">Orchestrator</div>
+          <div class="name">🧠 Hermes Agent · Persistent Memory · Skill Library</div>
+        </div>
+        <div class="arrow">↓ ↓ ↓ ↓</div>
+        <div class="layer">
+          <div class="node discover"><div class="lbl">Sub-Agent 1</div><div class="name">🗺️ Lead Discovery</div><div class="lbl">Google Maps · Yellow Pages · Industry directories</div></div>
+          <div class="node validate"><div class="lbl">Sub-Agent 2</div><div class="name">🔎 Validator</div><div class="lbl">Visit website · Read about/products · Klasifikasi</div></div>
+          <div class="node enrich"><div class="lbl">Sub-Agent 3</div><div class="name">👤 Key Person Finder</div><div class="lbl">LinkedIn · Find purchasing/procurement</div></div>
+          <div class="node outreach"><div class="lbl">Sub-Agent 4</div><div class="name">💬 Outreach</div><div class="lbl">WhatsApp · Email · Voice prep · Follow-up</div></div>
+        </div>
+        <div class="arrow">↓ ↓ ↓ ↓</div>
+        <div class="node" style="border-color:rgba(34,211,238,.35);background:linear-gradient(180deg,rgba(34,211,238,.05),transparent)">
+          <div class="lbl">Data layer</div>
+          <div class="name">🗃️ Lead Database (Supabase / Postgres + pgvector) · 📒 Activity log · 🔁 Sync Google Sheet</div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="node" style="border-color:rgba(251,191,36,.35);background:linear-gradient(180deg,rgba(251,191,36,.05),transparent)">
+          <div class="lbl">Sub-Agent 5</div>
+          <div class="name">📊 Lead Scoring &amp; Daily Brief — kirim WA setiap pagi ke Irlando</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 AGENT 1: DISCOVERY -->
+    <section class="slide">
+      <div class="kicker">Sub-Agent 1 · Discovery</div>
+      <h2 style="margin-top:8px">Scraping Google Maps yang nggak gampang ke-block.</h2>
+      <div class="row" style="margin-top:32px">
+        <div class="col grow" style="flex:1">
+          <div class="card">
+            <h4>Stack</h4>
+            <div class="chips" style="margin-top:12px">
+              <span class="chip">Scrapling v0.3 (StealthyFetcher)</span>
+              <span class="chip">gosom/google-maps-scraper</span>
+              <span class="chip">Browser-Use (78K★) untuk fallback</span>
+              <span class="chip">Residential proxy rotation</span>
+            </div>
+            <p class="muted" style="margin-top:14px;font-size:14px">Scrapling punya Spider framework baru dengan checkpoint persistence (pause/resume) &amp; streaming mode. StealthyFetcher 101% lebih cepat &amp; lower memory dari versi sebelum.</p>
+          </div>
+          <div class="card">
+            <h4>Output per lead</h4>
+            <ul class="bullets" style="margin-top:12px">
+              <li>Nama PT, kategori, alamat lengkap, koordinat lat/lng</li>
+              <li>Telepon, website, jam operasional, rating, jumlah review</li>
+              <li>Foto storefront → diserahkan ke Validator (visi)</li>
+              <li>Email kalau ke-detect dari listing</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card grow" style="flex:1">
+          <h4>Contoh definisi job</h4>
+<pre><code><span class="tok-com"># scout PVC manufacturers di Jawa Barat</span>
+<span class="tok-kw">from</span> scrapling.fetchers <span class="tok-kw">import</span> StealthyFetcher
+<span class="tok-kw">from</span> agent.core <span class="tok-kw">import</span> Job
+
+job = Job(
+  query=<span class="tok-str">"PVC inflatable manufacture"</span>,
+  region=<span class="tok-str">"Jawa Barat"</span>,
+  min_rating=<span class="tok-str">3.5</span>,
+  fetcher=StealthyFetcher(hide_canvas=<span class="tok-kw">True</span>),
+  proxies=<span class="tok-str">"residential"</span>,
+  max_pages=<span class="tok-str">10</span>,
+)
+
+<span class="tok-com"># streaming → setiap lead langsung di-push ke validator</span>
+<span class="tok-kw">async for</span> lead <span class="tok-kw">in</span> job.<span class="tok-fn">stream</span>():
+    <span class="tok-kw">await</span> bus.<span class="tok-fn">publish</span>(<span class="tok-str">"lead.discovered"</span>, lead)</code></pre>
+          <p class="muted" style="margin-top:14px;font-size:13px">Streaming = lead langsung ngalir ke pipeline, ga nunggu semua selesai di-scrape.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 AGENT 2: VALIDATOR -->
+    <section class="slide">
+      <div class="kicker">Sub-Agent 2 · Validator</div>
+      <h2 style="margin-top:8px">Pastiin "ini real manufacturer" sebelum buang waktu Irlando.</h2>
+      <div class="row" style="margin-top:32px">
+        <div class="card grow">
+          <h4>Apa yang divalidasi</h4>
+          <ul class="bullets" style="margin-top:12px">
+            <li><strong>Kategori bisnis:</strong> manufacturer / reseller / distributor</li>
+            <li><strong>Produk relevan:</strong> apakah benar produksi PVC inflatable?</li>
+            <li><strong>Skala bisnis:</strong> tahun berdiri, kantor pusat, jumlah pabrik</li>
+            <li><strong>Status aktif:</strong> website jalan, social media update terakhir</li>
+            <li><strong>Buyer signal:</strong> ada halaman karir? rekrut purchasing?</li>
+          </ul>
+        </div>
+        <div class="card grow">
+          <h4>Cara kerjanya</h4>
+          <ol style="margin:14px 0 0 18px;padding:0;color:var(--ink);line-height:1.7;font-size:14px">
+            <li><strong>Scrapling</strong> ambil HTML website lead</li>
+            <li><strong>DeepSeek V3.2</strong> ($0.14/M) klasifikasi text → JSON terstruktur</li>
+            <li>Foto storefront/produk → <strong>Claude Haiku 4.5 vision</strong> (cek genuine vs stok)</li>
+            <li>Hasil disimpan + skor confidence 0–100</li>
+          </ol>
+          <div class="hr"></div>
+          <p style="font-size:14px"><strong>Cost per lead:</strong> ~$0.003 (DeepSeek text) + $0.001 vision ≈ <strong class="grad-text">Rp 65 / lead</strong></p>
+        </div>
+      </div>
+      <div class="card hi" style="margin-top:24px">
+        <h4 style="color:#fff">Trade-off yang sengaja kita ambil</h4>
+        <p style="margin-top:8px">Kita pakai DeepSeek V3.2 buat bulk classification — 100× lebih murah dari GPT-5. Untuk reasoning kritikal (apakah lead ini "fit" buat Irlando jual produk apa) baru kita upgrade ke Claude Haiku 4.5 / Sonnet 4.6.</p>
+      </div>
+    </section>
+
+    <!-- 8 AGENT 3: KEY PERSON -->
+    <section class="slide">
+      <div class="kicker">Sub-Agent 3 · Key Person Finder</div>
+      <h2 style="margin-top:8px">Cari "Fitriah Piat" tanpa banned LinkedIn.</h2>
+      <div class="row" style="margin-top:32px">
+        <div class="card grow">
+          <h4>Strategi 3-tier</h4>
+          <ul class="bullets" style="margin-top:12px">
+            <li><strong>Tier A — Public Search:</strong> Google &amp; Bing dorking <code>site:linkedin.com/in "PT Yolita" purchasing</code></li>
+            <li><strong>Tier B — Browser-Use Agent:</strong> login pakai akun terpisah, throttled (max 50 view/hari)</li>
+            <li><strong>Tier C — Marketplace API:</strong> Apollo/Cognism untuk data terverifikasi (kalau budget memungkinkan)</li>
+          </ul>
+          <div class="hr"></div>
+          <p class="muted" style="font-size:13px">Selalu prioritas Tier A — gratis &amp; aman. Tier B cuma kalau A gagal. Akun LinkedIn dedicated, tidak ke-merge sama akun pribadi Irlando.</p>
+        </div>
+        <div class="card grow">
+          <h4>Heuristik "key person"</h4>
+          <table>
+            <tr><th>Title keyword</th><th>Score</th></tr>
+            <tr><td>Purchasing Manager / Procurement Head</td><td><span class="check">★★★★★</span></td></tr>
+            <tr><td>Owner / CEO (UKM)</td><td><span class="check">★★★★</span></td></tr>
+            <tr><td>Production Head / Operations</td><td><span class="check">★★★</span></td></tr>
+            <tr><td>HR / Sales (bukan target)</td><td><span class="x">★</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="margin-top:24px">
+        <h4>Output yang dimasukin Google Sheet (auto-sync)</h4>
+        <pre style="margin-top:12px"><code>{
+  <span class="tok-str">"company"</span>: <span class="tok-str">"PT Yolita Jaya Indonesia"</span>,
+  <span class="tok-str">"address"</span>:  <span class="tok-str">"Bandung, Jawa Barat"</span>,
+  <span class="tok-str">"website"</span>:  <span class="tok-str">"yolita.co.id"</span>,
+  <span class="tok-str">"phone"</span>:    <span class="tok-str">"+62 22 ..."</span>,
+  <span class="tok-str">"category"</span>: <span class="tok-str">"Rainwear &amp; Inflatable Toys Manufacturer"</span>,
+  <span class="tok-str">"key_person"</span>: { <span class="tok-str">"name"</span>: <span class="tok-str">"Fitriah Piat"</span>, <span class="tok-str">"title"</span>: <span class="tok-str">"Purchasing"</span>, <span class="tok-str">"linkedin"</span>: <span class="tok-str">"..."</span> },
+  <span class="tok-str">"validated"</span>: <span class="tok-kw">true</span>, <span class="tok-str">"confidence"</span>: <span class="tok-str">0.92</span>, <span class="tok-str">"score"</span>: <span class="tok-str">87</span>
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 9 AGENT 4: OUTREACH -->
+    <section class="slide">
+      <div class="kicker">Sub-Agent 4 · Outreach</div>
+      <h2 style="margin-top:8px">WhatsApp adalah primary channel — kita full self-host.</h2>
+      <div class="row" style="margin-top:32px">
+        <div class="card grow">
+          <h4>Stack WA</h4>
+          <div class="chips" style="margin-top:12px">
+            <span class="chip">Evolution API (open source)</span>
+            <span class="chip">Baileys protocol</span>
+            <span class="chip">n8n untuk workflow</span>
+            <span class="chip">Gemini 2.5 Flash-Lite untuk reply ringan</span>
+          </div>
+          <ul class="bullets" style="margin-top:16px">
+            <li><strong>Self-hosted</strong> di VPS Hetzner $10/mo — gratis ongoing</li>
+            <li><strong>Native n8n integration</strong> — workflow visual untuk sequence</li>
+            <li><strong>Number warm-up</strong> — kirim bertahap supaya nggak ke-block</li>
+            <li><strong>Human-in-the-loop</strong> — Irlando approve setiap message penting sebelum kirim</li>
+          </ul>
+        </div>
+        <div class="card grow">
+          <h4>Sequence sample (B2B PVC manufacturer)</h4>
+          <div class="stack-12" style="margin-top:12px">
+            <div class="pill"><span class="d"></span> Day 0 · Phone call ke resepsionis (manual oleh Irlando)</div>
+            <div class="pill violet"><span class="d"></span> Day 0 +2h · WA follow-up template ke Fitriah, draft auto</div>
+            <div class="pill pink"><span class="d"></span> Day 3 · WA "value drop" — share case study/produk</div>
+            <div class="pill green"><span class="d"></span> Day 7 · Email summary kalau WA tidak dijawab</div>
+            <div class="pill amber"><span class="d"></span> Day 14 · Re-evaluate · move to nurture / drop</div>
+          </div>
+        </div>
+      </div>
+      <div class="card hi" style="margin-top:24px">
+        <h4 style="color:#fff">⚠️ Rule of engagement (penting buat Irlando)</h4>
+        <p style="margin-top:8px;font-size:14px">Agent <strong>tidak akan kirim WA</strong> ke nomor purchasing tanpa Irlando ketuk "approve". Bot draft, Irlando tap. Ini melindungi reputasi Irlando &amp; nomor WA bisnis.</p>
+      </div>
+    </section>
+
+    <!-- 10 AGENT 5: SCORING -->
+    <section class="slide">
+      <div class="kicker">Sub-Agent 5 · Lead Scoring &amp; Daily Brief</div>
+      <h2 style="margin-top:8px">"Hari ini, telpon 3 PT ini dulu."</h2>
+      <div class="row" style="margin-top:32px">
+        <div class="col grow" style="flex:1">
+          <div class="card">
+            <h4>Sinyal yang dipakai untuk scoring</h4>
+            <ul class="bullets" style="margin-top:12px">
+              <li><strong>Fit:</strong> kategori bisnis, ukuran, lokasi cocok ICP?</li>
+              <li><strong>Intent:</strong> baru update website? rekrut purchasing? naik produksi?</li>
+              <li><strong>Recency:</strong> last touch berapa lama lalu?</li>
+              <li><strong>Channel:</strong> punya WA aktif? LinkedIn aktif?</li>
+              <li><strong>Engagement:</strong> view profile Irlando? balas template sebelumnya?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Output: Daily Brief jam 8 pagi</h4>
+            <pre style="margin-top:12px;font-size:12px"><code><span class="tok-com">// dikirim ke WA Irlando setiap hari</span>
+🌅 <span class="tok-kw">Selamat pagi Irlando!</span>
+12 lead panas hari ini. Top 3:
+
+1. <span class="tok-str">PT Yolita Jaya</span> — Fitriah Piat (Purchasing)
+   ↳ View LinkedIn lo 2x kemarin · score 92
+   ↳ /draft  /skip  /info
+
+2. <span class="tok-str">PT Sumber Plastik</span> — Pak Hadi (Owner)
+   ↳ Update web 3 hari lalu · score 88
+   ↳ /draft  /skip  /info
+
+3. <span class="tok-str">CV Inflatable Bandung</span> — Mbak Wati
+   ↳ score 81 · belum pernah dikontak
+   ↳ /draft  /skip  /info</code></pre>
+          </div>
+        </div>
+        <div class="card grow" style="flex:1">
+          <h4>Logic scoring</h4>
+          <pre style="margin-top:12px"><code><span class="tok-kw">def</span> <span class="tok-fn">score</span>(lead):
+  s = <span class="tok-str">0</span>
+  s += fit(lead) * <span class="tok-str">0.4</span>      <span class="tok-com"># 0–100</span>
+  s += intent(lead) * <span class="tok-str">0.3</span>
+  s += recency(lead) * <span class="tok-str">0.15</span>
+  s += channel(lead) * <span class="tok-str">0.1</span>
+  s += engagement(lead) * <span class="tok-str">0.05</span>
+  <span class="tok-kw">return</span> <span class="tok-fn">round</span>(s)</code></pre>
+          <p class="muted" style="margin-top:14px;font-size:13px">Bobot bisa Irlando atur sendiri di dashboard. AI nge-rekomen bobot berdasar lead yang historically convert.</p>
+          <div class="hr"></div>
+          <h4>Self-improving</h4>
+          <p class="muted" style="font-size:13px;margin-top:8px">Hermes Agent persistent memory: setiap closing yang berhasil, agent belajar pattern → recalibrate scoring weights. Ini fitur native Hermes Agent v0.10 (skill writing dari pengalaman).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 TECH STACK -->
+    <section class="slide">
+      <div class="kicker">05 · Tech Stack</div>
+      <h2 style="margin-top:8px">Open source first. Pay only for what we must.</h2>
+      <table style="margin-top:32px">
+        <tr><th>Layer</th><th>Tool</th><th>Kenapa</th><th>Cost</th></tr>
+        <tr>
+          <td><strong>Orchestrator</strong></td>
+          <td>Hermes Agent (Nous Research)</td>
+          <td>95K★, persistent memory, skill library, native multi-channel (WA, Telegram, Discord)</td>
+          <td>Gratis (self-host)</td>
+        </tr>
+        <tr>
+          <td><strong>Web Scraping</strong></td>
+          <td>Scrapling v0.3</td>
+          <td>StealthyFetcher, Spider framework, MCP server bawaan</td>
+          <td>Gratis</td>
+        </tr>
+        <tr>
+          <td><strong>Maps Scraping</strong></td>
+          <td>gosom/google-maps-scraper</td>
+          <td>Khusus Maps, ekstrak nama/alamat/HP/rating/website</td>
+          <td>Gratis</td>
+        </tr>
+        <tr>
+          <td><strong>Browser Agent</strong></td>
+          <td>Browser-Use</td>
+          <td>78K★, anti-detect, CAPTCHA solving, fallback untuk JS-heavy</td>
+          <td>Gratis</td>
+        </tr>
+        <tr>
+          <td><strong>LLM (bulk)</strong></td>
+          <td>DeepSeek V3.2</td>
+          <td>$0.14/$0.28 per 1M token — 100× lebih murah dari GPT-5</td>
+          <td>~$5–15/bln</td>
+        </tr>
+        <tr>
+          <td><strong>LLM (reasoning)</strong></td>
+          <td>Claude Haiku 4.5</td>
+          <td>Dipakai cuma untuk decision kritikal — vision, copywriting</td>
+          <td>~$5/bln</td>
+        </tr>
+        <tr>
+          <td><strong>WhatsApp</strong></td>
+          <td>Evolution API + n8n</td>
+          <td>Open source, native n8n, traffic search 6× tahun ini</td>
+          <td>Gratis (self-host)</td>
+        </tr>
+        <tr>
+          <td><strong>Workflow</strong></td>
+          <td>n8n (self-hosted)</td>
+          <td>Visual workflow, eksekusi-based pricing kalau cloud</td>
+          <td>Gratis</td>
+        </tr>
+        <tr>
+          <td><strong>Database</strong></td>
+          <td>Supabase (Postgres + pgvector)</td>
+          <td>Vector untuk semantic memory + relational untuk lead</td>
+          <td>Gratis tier OK</td>
+        </tr>
+        <tr>
+          <td><strong>Hosting</strong></td>
+          <td>Hetzner CX22 / DigitalOcean</td>
+          <td>Cukup 2 vCPU 4GB untuk semua agent</td>
+          <td>~$10/bln</td>
+        </tr>
+        <tr>
+          <td><strong>Proxy (opsional)</strong></td>
+          <td>Bright Data / Smartproxy residential</td>
+          <td>Untuk scraping Maps volume tinggi tanpa ban</td>
+          <td>$30–50/bln</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 12 COST -->
+    <section class="slide">
+      <div class="kicker">06 · Cost Model</div>
+      <h2 style="margin-top:8px">Total stack: <span class="grad-text">~Rp 1.2–1.8jt / bulan.</span></h2>
+      <p class="muted" style="margin-top:8px;max-width:760px">Bandingin sama Apollo + PhantomBuster + Clay yang gabungan bisa $300+ per bulan, kita stay di bawah $100 dengan keunggulan: bisa custom 100% sesuai workflow Irlando.</p>
+      <div class="row" style="margin-top:32px">
+        <div class="card grow">
+          <h4>Bulanan operasional</h4>
+          <table>
+            <tr><th>Item</th><th>USD</th><th>IDR (≈)</th></tr>
+            <tr><td>VPS Hetzner / DigitalOcean</td><td>$15</td><td>240rb</td></tr>
+            <tr><td>DeepSeek V3.2 (5k lead/bln)</td><td>$10</td><td>160rb</td></tr>
+            <tr><td>Claude Haiku (kritikal only)</td><td>$5</td><td>80rb</td></tr>
+            <tr><td>Residential proxy (opsional)</td><td>$30</td><td>480rb</td></tr>
+            <tr><td>Backup &amp; monitoring</td><td>$5</td><td>80rb</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>$65</strong></td><td><strong>~Rp 1.04jt</strong></td></tr>
+          </table>
+        </div>
+        <div class="card grow">
+          <h4>Bandingkan dengan SaaS commercial</h4>
+          <table>
+            <tr><th>Tool</th><th>Function</th><th>Harga / bln</th></tr>
+            <tr><td>Apollo Basic</td><td>Lead DB + outreach</td><td>$99</td></tr>
+            <tr><td>PhantomBuster</td><td>LinkedIn automation</td><td>$69–$439</td></tr>
+            <tr><td>Clay Starter</td><td>Enrichment</td><td>$134</td></tr>
+            <tr><td>Evaboot</td><td>LinkedIn export</td><td>$49</td></tr>
+            <tr><td>WhatsApp BSP</td><td>WA blast</td><td>$30–$200</td></tr>
+            <tr><td><strong>Gabungan</strong></td><td></td><td><strong>$300–$900</strong></td></tr>
+          </table>
+          <p class="muted" style="margin-top:12px;font-size:13px">Stack kita ≈ <strong style="color:#fff">5–10× lebih murah</strong> dengan customizability penuh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 BEFORE / AFTER -->
+    <section class="slide">
+      <div class="kicker">07 · Sebelum vs Sesudah</div>
+      <h2 style="margin-top:8px">Hari kerja Irlando, dibandingin.</h2>
+      <div class="compare" style="margin-top:32px">
+        <div class="panel before">
+          <h3>Sebelum 🥲</h3>
+          <ul class="bullets" style="margin-top:14px">
+            <li><span class="x">✗</span> 09:00 — Buka Maps, search "PVC Bandung"</li>
+            <li><span class="x">✗</span> 09:30 — Klik 5 listing, baca website manual</li>
+            <li><span class="x">✗</span> 10:30 — Pindah ke LinkedIn, cari purchasing</li>
+            <li><span class="x">✗</span> 11:30 — Ketik manual ke Google Sheet</li>
+            <li><span class="x">✗</span> 13:00 — Telpon — separuh tidak terjawab</li>
+            <li><span class="x">✗</span> 16:00 — Lupa follow up lead minggu lalu</li>
+          </ul>
+          <div class="hr"></div>
+          <p class="muted">Hasil: <strong style="color:var(--red)">~5 lead diproses, ~2 conversation</strong></p>
+        </div>
+        <div class="panel after">
+          <h3>Sesudah 🚀</h3>
+          <ul class="bullets" style="margin-top:14px">
+            <li><span class="check">✓</span> 08:00 — Daily Brief WA: "12 lead panas, top 3..."</li>
+            <li><span class="check">✓</span> 09:00 — Tap "/draft" untuk PT Yolita, agent tulis WA</li>
+            <li><span class="check">✓</span> 09:15 — Irlando review &amp; kirim, agent log otomatis</li>
+            <li><span class="check">✓</span> 10:00 — Telpon yang udah aware (suhu naik dulu via WA)</li>
+            <li><span class="check">✓</span> Sepanjang hari — Agent jalan paralel discover lead baru</li>
+            <li><span class="check">✓</span> 17:00 — Recap: "Hari ini diproses 80 lead, 3 hot reply"</li>
+          </ul>
+          <div class="hr"></div>
+          <p class="muted">Hasil: <strong style="color:var(--green)">~80 lead diproses, ~10 conversation</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 ROADMAP -->
+    <section class="slide">
+      <div class="kicker">08 · Build Roadmap</div>
+      <h2 style="margin-top:8px">3 fase. 6 minggu sampai produksi.</h2>
+      <div class="steps" style="margin-top:40px;grid-template-columns:repeat(3,1fr)">
+        <div class="step">
+          <div class="n">1</div>
+          <h3>MVP — 2 minggu</h3>
+          <p class="muted" style="font-size:13px;margin-top:8px">Personal use untuk Irlando saja</p>
+          <ul class="bullets" style="margin-top:14px;font-size:13px">
+            <li>Discovery (Maps) + Validator</li>
+            <li>Sync ke Google Sheet existing</li>
+            <li>Daily Brief manual via WA</li>
+            <li>Goal: 50 lead/hari, 0 ke-block</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h3>Beta — minggu 3–4</h3>
+          <p class="muted" style="font-size:13px;margin-top:8px">Tambah otomasi penuh</p>
+          <ul class="bullets" style="margin-top:14px;font-size:13px">
+            <li>Key Person Finder (LinkedIn)</li>
+            <li>Outreach agent + sequence</li>
+            <li>Lead scoring + Daily Brief otomatis</li>
+            <li>Dashboard sederhana (Streamlit)</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h3>SaaS — minggu 5–6</h3>
+          <p class="muted" style="font-size:13px;margin-top:8px">Siap dijual ke sales lain</p>
+          <ul class="bullets" style="margin-top:14px;font-size:13px">
+            <li>Multi-tenant (1 user = 1 workspace)</li>
+            <li>Onboarding wizard ICP</li>
+            <li>Billing (Midtrans/Xendit)</li>
+            <li>Pilot 3 sales B2B teman Irlando</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card hi" style="margin-top:32px">
+        <h4 style="color:#fff">Pembagian peran</h4>
+        <div class="row" style="margin-top:12px">
+          <div class="grow"><strong style="color:var(--cyan)">Irlando</strong> · Domain expert, define ICP, validasi quality lead, run pilot, jualan ke sales lain</div>
+          <div class="grow"><strong style="color:var(--violet)">Bagus</strong> · Build agent, integrate stack, deploy, maintenance</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 GTM -->
+    <section class="slide">
+      <div class="kicker">09 · Business Model</div>
+      <h2 style="margin-top:8px">3 jalur monetisasi.</h2>
+      <div class="row" style="margin-top:32px">
+        <div class="card grow">
+          <h4>1. SaaS Self-Serve</h4>
+          <h3 style="margin-top:8px">Rp 499rb / bln per user</h3>
+          <ul class="bullets" style="margin-top:12px">
+            <li>2.000 lead diskoper /bln</li>
+            <li>500 enrichment LinkedIn /bln</li>
+            <li>WA blast unlimited (own number)</li>
+            <li>Target: solo sales, freelancer</li>
+          </ul>
+        </div>
+        <div class="card grow">
+          <h4>2. Team / Agency</h4>
+          <h3 style="margin-top:8px">Rp 2.5jt / bln (5 seat)</h3>
+          <ul class="bullets" style="margin-top:12px">
+            <li>10.000 lead /bln</li>
+            <li>Multi-niche workspace</li>
+            <li>Shared lead pool + dedup</li>
+            <li>Target: tim sales, marketing agency</li>
+          </ul>
+        </div>
+        <div class="card grow hi">
+          <h4>3. Custom Build</h4>
+          <h3 style="margin-top:8px">Rp 35jt setup + Rp 5jt/bln</h3>
+          <ul class="bullets" style="margin-top:12px">
+            <li>ICP, integrasi CRM klien (Hubspot/Pipedrive)</li>
+            <li>White-label dashboard</li>
+            <li>Custom data source (industry directory)</li>
+            <li>Target: korporasi, distributor besar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <p class="muted">Strategi go-to-market: pilot ke teman-teman Irlando di sales B2B (jaringan PVC, manufaktur, packaging) → testimoni → konten short di IG/TikTok ("dari 5 ke 80 lead/hari") → inbound.</p>
+    </section>
+
+    <!-- 16 RISKS -->
+    <section class="slide">
+      <div class="kicker">10 · Risk &amp; Mitigation</div>
+      <h2 style="margin-top:8px">Yang bisa ngelambatin kita — dan jawabannya.</h2>
+      <table style="margin-top:32px">
+        <tr><th>Risiko</th><th>Likelihood</th><th>Mitigasi</th></tr>
+        <tr>
+          <td>Google Maps update anti-bot</td>
+          <td>Sedang</td>
+          <td>Scrapling Spider + residential proxy + browser-use fallback. Multiple data source (YellowPages, Indotrading) sebagai backup.</td>
+        </tr>
+        <tr>
+          <td>LinkedIn ban akun automation</td>
+          <td>Tinggi</td>
+          <td>Akun dedicated terpisah dari Irlando. Throttle ≤50 view/hari + ≤20 connect/hari. Public Google dorking sebagai default.</td>
+        </tr>
+        <tr>
+          <td>WhatsApp number diblokir</td>
+          <td>Sedang</td>
+          <td>Number warm-up gradual. Manual approval setiap message awal. Multiple number pool untuk skala.</td>
+        </tr>
+        <tr>
+          <td>DeepSeek API down / harga naik</td>
+          <td>Rendah</td>
+          <td>Abstraction layer di kode (LiteLLM) — switch ke Gemini Flash-Lite ($0.10/M) atau Qwen 3.5 dalam 1 commit.</td>
+        </tr>
+        <tr>
+          <td>Lead quality buruk (false positive)</td>
+          <td>Sedang</td>
+          <td>Confidence score per lead. Irlando approve sebelum masuk hot pipeline. Feedback loop ke scoring weights.</td>
+        </tr>
+        <tr>
+          <td>Compliance (PDP / GDPR-like)</td>
+          <td>Rendah</td>
+          <td>Cuma data publik (Maps, LinkedIn public profile). Opt-out otomatis. Tidak simpan data sensitif. Audit log lengkap.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 17 KPI -->
+    <section class="slide">
+      <div class="kicker">11 · KPI yang akan kita ukur</div>
+      <h2 style="margin-top:8px">Definisi sukses MVP — 60 hari setelah launch.</h2>
+      <div class="stats" style="margin-top:48px">
+        <div class="stat"><div class="k">Lead diproses /minggu</div><div class="v">500+</div><div class="s">Baseline saat ini ~50</div></div>
+        <div class="stat"><div class="k">Conversation rate</div><div class="v">12%</div><div class="s">Dari lead → ngobrol</div></div>
+        <div class="stat"><div class="k">Cost per qualified lead</div><div class="v">&lt;Rp 5rb</div><div class="s">All-in</div></div>
+        <div class="stat"><div class="k">Hours saved /minggu</div><div class="v">25+ jam</div><div class="s">Untuk Irlando</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="row">
+        <div class="card grow">
+          <h4>Sekunder</h4>
+          <ul class="bullets" style="margin-top:12px">
+            <li>Block rate scraping &lt; 3%</li>
+            <li>Validator F1 score &gt; 0.9 (manual sample 50/minggu)</li>
+            <li>WA reply rate &gt; 18% (industry avg ~8%)</li>
+            <li>Pipeline value tracked di dashboard</li>
+          </ul>
+        </div>
+        <div class="card grow">
+          <h4>Indikator kapan SaaS-kan</h4>
+          <ul class="bullets" style="margin-top:12px">
+            <li>3+ teman sales Irlando minta akses pribadi</li>
+            <li>Cost per lead stabil &lt; Rp 5rb selama 30 hari</li>
+            <li>Block rate stabil &lt; 5%</li>
+            <li>Irlando mau jadi case study public</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 NEXT STEPS -->
+    <section class="slide">
+      <div class="kicker">12 · Next Steps</div>
+      <h2 style="margin-top:8px">Apa yang bisa kita lakuin minggu ini.</h2>
+      <div class="steps" style="margin-top:40px">
+        <div class="step"><div class="n">A</div><h3>This week</h3><ul class="bullets" style="margin-top:12px;font-size:13px"><li>Define ICP final (PVC, rainwear, terpal, dll)</li><li>Setup repo &amp; VPS Hetzner</li><li>Akun LinkedIn dedicated</li><li>Akun WA bisnis dedicated</li></ul></div>
+        <div class="step"><div class="n">B</div><h3>Week 2</h3><ul class="bullets" style="margin-top:12px;font-size:13px"><li>Discovery + Validator agent live</li><li>Sync ke Google Sheet Irlando</li><li>Run untuk Jawa Barat dulu</li><li>Manual QA 100 lead pertama</li></ul></div>
+        <div class="step"><div class="n">C</div><h3>Week 3–4</h3><ul class="bullets" style="margin-top:12px;font-size:13px"><li>Key Person Finder + scoring</li><li>WA Daily Brief integration</li><li>Outreach sequence + approval flow</li><li>Pilot dengan 3 nice prospek "premium"</li></ul></div>
+        <div class="step"><div class="n">D</div><h3>Week 5–6</h3><ul class="bullets" style="margin-top:12px;font-size:13px"><li>Multi-tenant + onboarding</li><li>Pricing &amp; billing</li><li>Konten launch (case study Irlando)</li><li>Soft launch ke 5 sales B2B</li></ul></div>
+      </div>
+      <div class="card hi" style="margin-top:40px;text-align:center">
+        <h3 style="font-size:28px">Action 1 yang gue minta dari Irlando minggu ini</h3>
+        <p style="margin-top:12px;font-size:18px;max-width:760px;margin-left:auto;margin-right:auto">Kasih gue 3 ICP definitif (kategori produk + region + ukuran bisnis) + Google Sheet template lo sekarang. Dari situ gue bisa langsung mulai Discovery &amp; Validator MVP minggu ini juga.</p>
+      </div>
+    </section>
+
+    <!-- 19 CLOSE -->
+    <section class="slide center">
+      <div class="kicker">Penutup</div>
+      <h1 style="font-size:80px">Workflow lo udah <span class="grad-text">solid</span>.<br/>Tinggal kita kasih dia <span class="grad-text">10× kecepatan</span>.</h1>
+      <p class="muted" style="font-size:20px;max-width:780px;margin-top:8px">Lo tetap closer-nya. Agent cuma yang ngerangkin&nbsp;&amp;&nbsp;timing. Sama-sama kita bangun, sama-sama kita jual.</p>
+      <div class="row" style="margin-top:48px;justify-content:center;gap:18px">
+        <div class="pill"><span class="d"></span> Stack open source</div>
+        <div class="pill violet"><span class="d"></span> Cost &lt; Rp 1.5jt/bln</div>
+        <div class="pill pink"><span class="d"></span> 6 minggu ke produksi</div>
+        <div class="pill green"><span class="d"></span> Bisa di-SaaS-kan</div>
+      </div>
+      <div class="hr" style="width:280px"></div>
+      <p class="muted" style="font-size:13px">Dibikin oleh Bagus · 3 Mei 2026 · Sales B2B Agent v1.0</p>
+    </section>
+
+  </div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const totalEl = document.getElementById('total');
+  const curEl = document.getElementById('cur');
+  const prog = document.getElementById('progress');
+  let idx = 0;
+  totalEl.textContent = total;
+  function show(i){
+    idx = Math.max(0, Math.min(total-1, i));
+    slides.forEach((s,k)=>s.classList.toggle('active', k===idx));
+    curEl.textContent = idx+1;
+    prog.style.width = ((idx+1)/total*100)+'%';
+  }
+  function next(){show(idx+1)}
+  function prev(){show(idx-1)}
+  document.addEventListener('keydown', (e)=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)) next();
+    else if(['ArrowLeft','PageUp'].includes(e.key)) prev();
+    else if(e.key==='Home') show(0);
+    else if(e.key==='End') show(total-1);
+    else if(e.key==='f'||e.key==='F'){
+      if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+  show(0);
+</script>
+</body>
+</html>
